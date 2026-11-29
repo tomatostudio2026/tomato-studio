@@ -67,7 +67,13 @@
         <!-- @endif -->
         <!-- @if ANALYTICS=ga4 -->
         <p>Jeśli wyrazisz zgodę w banerze cookies, używamy Google Analytics 4 (Google Ireland Ltd.), żeby zrozumieć, jak odwiedzający korzystają ze strony. Narzędzie ustawia pliki cookies (nazwy zaczynające się od <code>_ga</code>) i przetwarza m.in. odwiedzane podstrony, urządzenie, przeglądarkę i przybliżoną lokalizację. Google może przetwarzać te dane w USA. Podstawą prawną jest Twoja zgoda.</p>
+        <!-- @if META_PIXEL_ID -->
+        <p>Za tą samą zgodą używamy też Piksela Meta (Meta Platforms Ireland Ltd.), żeby mierzyć skuteczność naszych reklam na Facebooku i Instagramie i docierać z nimi do osób, które odwiedziły stronę. Narzędzie ustawia pliki cookies (<code>_fbp</code>, <code>_fbc</code>) i przekazuje Meta m.in. odwiedzane podstrony, informację, że formularz został wysłany (bez jego treści), urządzenie i przeglądarkę. Meta może przetwarzać te dane w USA. Podstawą prawną jest Twoja zgoda.</p>
+        <p>Google Analytics ani Piksel Meta nie wczytują się, dopóki nie klikniesz „Akceptuję”. Wybór możesz zmienić w każdej chwili przyciskiem „Ustawienia cookies” na dole każdej strony; odrzucenie usuwa pliki cookies.</p>
+        <!-- @endif -->
+        <!-- @if !META_PIXEL_ID -->
         <p>Google Analytics nie wczytuje się, dopóki nie klikniesz „Akceptuję”. Wybór możesz zmienić w każdej chwili przyciskiem „Ustawienia cookies” na dole każdej strony; odrzucenie usuwa pliki cookies.</p>
+        <!-- @endif -->
         <!-- @endif -->
 
 

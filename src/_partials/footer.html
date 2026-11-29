@@ -42,14 +42,22 @@
   </footer>
   <!-- @if ANALYTICS=ga4 -->
   <!-- Cookie consent for Google Analytics (Consent Mode v2, nothing loads before "Akceptuję"). -->
-  <section id="consent" class="consent" aria-label="Zgoda na cookies" data-ga="{{ANALYTICS_ID}}" hidden>
+  <section id="consent" class="consent" aria-label="Zgoda na cookies" data-ga="{{ANALYTICS_ID}}"<!-- @if META_PIXEL_ID --> data-meta="{{META_PIXEL_ID}}"<!-- @endif --> hidden>
+    <!-- @if !META_PIXEL_ID -->
     <p>Chcielibyśmy używać plików cookies Google Analytics, żeby wiedzieć, jak odwiedzający korzystają ze strony. Ustawimy je tylko po Twojej zgodzie. <a href="{{ROOT}}privacy.html">Polityka prywatności</a></p>
+    <!-- @endif -->
+    <!-- @if META_PIXEL_ID -->
+    <p>Chcielibyśmy używać plików cookies Google Analytics i Meta (Facebook, Instagram), żeby wiedzieć, jak odwiedzający korzystają ze strony, i mierzyć skuteczność naszych reklam. Ustawimy je tylko po Twojej zgodzie. <a href="{{ROOT}}privacy.html">Polityka prywatności</a></p>
+    <!-- @endif -->
     <div class="consent-actions">
       <button type="button" class="btn btn-accent" data-consent="granted">Akceptuję</button>
       <button type="button" class="btn btn-light" data-consent="denied">Odrzucam</button>
     </div>
   </section>
   <script src="{{ROOT}}js/consent.js" defer></script>
+  <!-- @if META_PIXEL_ID -->
+  <script src="{{ROOT}}js/pixel.js" defer></script>
+  <!-- @endif -->
   <!-- @endif -->
   <script src="{{ROOT}}js/main.js" defer></script>
   <script src="{{ROOT}}js/site.js" defer></script>
