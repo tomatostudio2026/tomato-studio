@@ -355,6 +355,10 @@ details.faq p { font-size: 16px; line-height: 1.6; color: var(--text-2); padding
 .team img { height: 460px; object-position: center top; }
 .team-name { font-weight: 700; font-size: 19px; }
 .team-role { font-size: 14px; color: var(--muted); }
+.team-duo { grid-template-columns: 1fr; }
+.team-duo img { height: 460px; object-position: center 25%; }
+.team-duo figcaption { display: flex; justify-content: space-between; gap: 16px; }
+.team-duo figcaption div:last-child { text-align: right; }
 .studio .wrap { gap: 32px; }
 .studio .split p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
 .studio .split .stack { max-width: 620px; }
@@ -556,6 +560,7 @@ button[disabled] { opacity: .6; cursor: progress; }
   .biz-form .h2 { font-size: 36px; }
 
   .team img { height: 260px; }
+  .team-duo img { height: auto; aspect-ratio: 4 / 3; }
   .studio-main { height: 300px; }
   .studio-grid img { height: 260px; }
 
