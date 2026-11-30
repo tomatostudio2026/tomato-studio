@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, rel, walk } from './lib.mjs';
+import { ROOT, outboundLinks, rel, walk } from './lib.mjs';
 
 const lighthouse = process.argv.includes('--lighthouse');
 const tmp = join(tmpdir(), 'landing template selftest');
@@ -88,6 +88,20 @@ writeFileSync(join(tmp, 'emails/autoreply.html'), readFileSync(join(ROOT, 'email
 withConfig({ EMAIL_FROM: '' });
 run('Guard: the form worker without a sender address must be rejected', 'tools/check.mjs', [], FAILS);
 withConfig({});
+// Outbound links with a comma (news sites like onet.pl use them; only a literal comma works there).
+{
+  const page = join(tmp, 'src/index.html');
+  const original = readFileSync(page, 'utf8');
+  const links = '<p><a href="https://news.example.com/a/slug,30bc1058">a</a> <a href="https://news.example.com/b/slug&#44;30bc1058?x=1&amp;y=2#part">b</a> <a href="https://news.example.com/c/slug&#x2C;30bc1058">c</a></p>\n';
+  writeFileSync(page, original.replace('</main>', links + '</main>'));
+  run('Links: a comma in an outbound href is not split into a broken local link', 'tools/verify.mjs', ['--quick'], OK);
+  writeFileSync(page, original);
+  const got = outboundLinks(links);
+  const want = ['https://news.example.com/a/slug,30bc1058', 'https://news.example.com/b/slug,30bc1058?x=1&y=2', 'https://news.example.com/c/slug,30bc1058'];
+  const ok = JSON.stringify(got) === JSON.stringify(want);
+  console.log(ok ? '✔ Monitor: outbound links keep literal and &#44; commas, decode &amp;, drop only the #fragment' : `✘ Monitor outbound links: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
+  if (!ok) failed = true;
+}
 // Live-site monitor against a local copy of the built site.
 {
   spawnSync(process.execPath, [join(tmp, 'tools/build.mjs')], { cwd: tmp });

@@ -9,6 +9,25 @@ export const SRC = join(ROOT, 'src');
 export const OUT = join(ROOT, '_site');
 export const CONFIG = join(ROOT, 'site.config.json');
 
+/** Decodes the HTML entities that can appear in an attribute value: numeric (&#44; &#x2C;) and the common named ones. */
+export function decodeEntities(s) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  return String(s).replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, dec, hex, name) => {
+    if (dec || hex) { try { return String.fromCodePoint(dec ? Number(dec) : parseInt(hex, 16)); } catch { return m; } }
+    return named[name.toLowerCase()] ?? m;
+  });
+}
+
+/** Outbound http(s) links of an HTML page (<a href>), entities decoded, without the #fragment. Commas stay part of the URL. */
+export function outboundLinks(html) {
+  const links = [];
+  for (const [, , raw] of String(html).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<a\s[^>]*?\bhref\s*=\s*(["'])(.*?)\1/gis)) {
+    const url = decodeEntities(raw.trim()).replace(/#.*$/s, '');
+    if (/^https?:\/\/[^/\s]/i.test(url)) links.push(url);
+  }
+  return links;
+}
+
 // Single place for the pinned versions of the tools CI and local checks download.
 export const HTML_VALIDATE = 'html-validate@11.21.1';
 export const LHCI = '@lhci/cli@0.16.1';

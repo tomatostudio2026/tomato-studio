@@ -12,7 +12,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { connect } from 'node:tls';
-import { LHCI, ROOT, loadConfig, read, siteUrl, walk } from './lib.mjs';
+import { LHCI, ROOT, loadConfig, outboundLinks, read, siteUrl, walk } from './lib.mjs';
 import { buildSite } from './build.mjs';
 
 const args = process.argv.slice(2);
@@ -109,7 +109,7 @@ if (!skip.has('external')) {
     buildSite({ config, out });
     const links = new Map();
     for (const p of walk(out).filter((f) => f.endsWith('.html'))) {
-      for (const [, href] of read(p).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<a\s[^>]*href="(https?:\/\/[^"#]+)/gi)) {
+      for (const href of outboundLinks(read(p))) {
         if (href.startsWith(live)) continue;
         if (!links.has(href)) links.set(href, p.slice(out.length + 1));
       }

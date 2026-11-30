@@ -21,7 +21,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { ROOT, OUT, HTML_VALIDATE, LHCI, walk, read, rel, loadConfig, isConfigured } from './lib.mjs';
+import { ROOT, OUT, HTML_VALIDATE, LHCI, walk, read, rel, loadConfig, isConfigured, decodeEntities } from './lib.mjs';
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
@@ -74,8 +74,11 @@ function localRefs(page) {
   }
   const refs = [];
   const html = read(page).replace(/<!--[\s\S]*?-->/g, '');
-  for (const m of html.matchAll(/\s(?:href|src|srcset|poster)\s*=\s*["']([^"']+)["']/gi)) {
-    for (let url of m[1].split(',').map((s) => s.trim().split(/\s+/)[0])) {
+  for (const m of html.matchAll(/\s(href|src|srcset|poster)\s*=\s*["']([^"']+)["']/gi)) {
+    // Only srcset is a comma-separated list; a comma in href/src/poster is part of the URL (e.g. news article links).
+    const value = decodeEntities(m[2]);
+    const urls = m[1].toLowerCase() === 'srcset' ? value.split(',').map((s) => s.trim().split(/\s+/)[0]) : [value.trim()];
+    for (let url of urls) {
       if (!url) continue;
       // Absolute links to this site (404.html, canonicals) are checked like local ones.
       if (siteBase.length > 1 && url.startsWith(siteBase)) url = '/' + url.slice(siteBase.length);
