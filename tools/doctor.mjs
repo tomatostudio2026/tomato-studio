@@ -77,6 +77,12 @@ const CHROME = [
 if (CHROME) ok('Chrome', 'found (page checks, Lighthouse, social image)');
 else fail('Chrome', 'not found (needed for page checks, Lighthouse and og.png)', install('google-chrome', true));
 
+const imgEnc = ['cwebp', 'avifenc'].filter((c) => !which(c));
+if (!imgEnc.length) ok('Image encoders', 'cwebp + avifenc (tools/images.mjs makes AVIF/WebP)');
+else if (which('ffmpeg')) ok('Image encoders', `ffmpeg (fallback; ${imgEnc.join(' + ')} would be faster)`);
+else warn('Image encoders', 'cwebp/avifenc not found (needed to turn new photos into AVIF/WebP)', install('webp libavif'));
+if (!which('ffmpeg') && !QUIET) warn('ffmpeg', 'not found (needed only for phone photos stored rotated)', install('ffmpeg'));
+
 // ── Repo ─────────────────────────────────────────────────────────────────
 if (git) {
   if (!sh('git', ['rev-parse', '--is-inside-work-tree']).ok) fail('git repo', 'this folder is not a git repo', 'clone the page repo: gh repo clone OWNER/NAME');

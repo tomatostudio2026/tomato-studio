@@ -29,6 +29,7 @@ Run `node tools/doctor.mjs`. Every ✘/! line has a `→` fix. Work through them
   - git: comes with `xcode-select --install` (a system dialog the user clicks through).
   - GitHub CLI: `brew install gh`
   - Chrome: `brew install --cask google-chrome`
+  - Image encoders (new photos become AVIF/WebP): `brew install webp libavif ffmpeg`
 - Python is no longer needed (the preview server is Node).
 - Other OS: use the system package manager (winget/apt) with the same list.
 

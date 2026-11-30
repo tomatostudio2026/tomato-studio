@@ -11,6 +11,7 @@ import { buildSite } from './build.mjs';
 import { buildEmails, emailNames, styleTokens, EMAIL_DIR } from './emails.mjs';
 import { RUNTIME_KEYS } from '../worker/render.js';
 import { findSecret } from './secrets.mjs';
+import { scanImages } from './images.mjs';
 
 const errors = [];
 const warnings = [];
@@ -255,6 +256,13 @@ if (site.posts.length) {
     if (!llms.includes(post.url)) err(r, 'missing from llms.txt (is the <!-- @posts --> marker still there?)');
     if (!sitemap.includes(`<loc>${post.url}</loc>`)) err(r, 'missing from sitemap.xml (is the post marked noindex?)');
   }
+}
+
+// 5. Images: every JPG/PNG/GIF <img> also served as AVIF and WebP (node tools/images.mjs makes them)
+{
+  const { problems, todo } = scanImages();
+  for (const t of todo) err(rel(t.page), `image ${t.files.map((f) => rel(f)).join(', ')} has no AVIF/WebP version: run node tools/images.mjs`);
+  for (const p of problems) err('images', p);
 }
 
 done();

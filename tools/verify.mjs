@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // The one command that decides whether the site may ship. CI runs exactly this (with --lighthouse).
 // Usage: node tools/verify.mjs [--quick] [--lighthouse [--all] [--base=<commit>] [--dry-run]] [--if-configured]
-//   default          build + release checks -> HTML validation -> internal links
-//   --quick          build + release checks -> internal links (offline, about a second; pre-push and Stop hooks)
+//   default          images -> build + release checks -> HTML validation -> internal links
+//   --quick          images -> build + release checks -> internal links (offline, about a second; pre-push and Stop hooks)
+//                    images = tools/images.mjs: outside CI it makes the missing AVIF/WebP files and <picture> tags
+//                    itself; the step then fails once so the new files get looked at and committed
 //   --lighthouse     also runs Lighthouse with the budgets in lighthouserc.json (needs Chrome), but only on
 //                    the pages whose built HTML (or a file they load) differs from the <base> version:
 //                    <base> is built in a temporary git worktree and the two _site folders are compared.
@@ -183,6 +185,11 @@ function lighthouseStep() {
   return run('npx', ['--yes', LHCI, 'autorun', ...urls]);
 }
 
+if (!process.env.CI) step('Images as AVIF/WebP (tools/images.mjs)', () => {
+  const r = spawnSync(process.execPath, ['tools/images.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  if (r.status === 2) console.log('\nImages were converted and pages updated: check them in the preview, commit them, then run this again.');
+  return r.status === 0;
+});
 step('Build and release checks (tools/check.mjs)', () => run(process.execPath, ['tools/check.mjs']));
 if (!quick) step('HTML validation', () => run('npx', ['--yes', HTML_VALIDATE, '_site/**/*.html']));
 step('Internal links', checkLinks);

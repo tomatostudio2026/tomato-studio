@@ -4,7 +4,7 @@
 // and runs the real tools on it. Run after any change to tools/, src/ structure or the workflow.
 // Usage: node tools/selftest.mjs [--lighthouse]
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, outboundLinks, rel, walk } from './lib.mjs';
@@ -102,6 +102,25 @@ withConfig({});
   console.log(ok ? '✔ Monitor: outbound links keep literal and &#44; commas, decode &amp;, drop only the #fragment' : `✘ Monitor outbound links: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
   if (!ok) failed = true;
 }
+// Images: a PNG <img> must get AVIF/WebP files and a <picture> (tools/images.mjs), then pass the checks.
+if (['cwebp', 'avifenc', 'ffmpeg'].some((c) => !spawnSync(c, ['-version'], { stdio: 'ignore' }).error)) {
+  const page = join(tmp, 'src/index.html');
+  const original = readFileSync(page, 'utf8');
+  mkdirSync(join(tmp, 'src/img'), { recursive: true });
+  cpSync(join(tmp, 'src/icon-192.png'), join(tmp, 'src/img/selftest.png'));
+  writeFileSync(page, original.replace('</main>', '<p><img src="img/selftest.png" alt="Test" width="192" height="192" loading="lazy"></p>\n</main>'));
+  run('Guard: a PNG image without AVIF/WebP must be rejected', 'tools/check.mjs', [], FAILS);
+  run('Images: tools/images.mjs converts it (exit 2 = files made)', 'tools/images.mjs', [], FAILS);
+  const html = readFileSync(page, 'utf8');
+  const ok = ['avif', 'webp'].every((e) => existsSync(join(tmp, `src/img/selftest.${e}`))) &&
+    html.includes('<picture><source type="image/avif" srcset="img/selftest.avif"><source type="image/webp" srcset="img/selftest.webp"><img src="img/selftest.png"');
+  console.log(ok ? '✔ Images: AVIF + WebP files made and the <img> wrapped in <picture>' : '✘ Images: files or <picture> markup missing');
+  if (!ok) failed = true;
+  run('Images: the converted page passes the checks', 'tools/check.mjs', [], OK);
+  writeFileSync(page, original);
+  for (const e of ['png', 'avif', 'webp']) rmSync(join(tmp, `src/img/selftest.${e}`), { force: true });
+} else console.log('\n(skipped image conversion test: no cwebp/avifenc/ffmpeg)');
+
 // Live-site monitor against a local copy of the built site.
 {
   spawnSync(process.execPath, [join(tmp, 'tools/build.mjs')], { cwd: tmp });

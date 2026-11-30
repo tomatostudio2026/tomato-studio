@@ -19,6 +19,7 @@ One repo per landing page. Start with the `new-landing` skill; hosting is handle
 - Mobile-first, semantic HTML, one `<h1>`, accessible forms, no layout shift, works without JS.
 - Relative links inside pages (the site may live under `/<repo>/`); `{{ROOT}}` in partials.
 - The person using this is not technical: never ask them to open GitHub settings. Do hosting work with `gh`, Google work with `tools/google.mjs`.
+- Images: every JPG/PNG/GIF `<img>` is also served as AVIF + WebP in a `<picture>`. `node tools/images.mjs` makes the files and the markup (verify runs it; check.mjs fails without it). Skill: `images`.
 - Analytics, the consent banner and the privacy texts are driven by ANALYTICS / ANALYTICS_ID in `site.config.json`; never paste tracking snippets into pages.
 - No secrets in the repo (it is public): keys and tokens live outside it (`~/.config/landing-tools/`). `tools/secrets.mjs` blocks key files (.env, *.pem, service account JSON, .dev.vars) and tokens in any file: at commit, at push, in CI, and in Claude's own git commands.
 - `node tools/form-test.mjs --send` sends real emails: ask before running it.
@@ -42,4 +43,4 @@ One repo per landing page. Start with the `new-landing` skill; hosting is handle
 - Files listed as `owned` in `template.json` belong to the template and are replaced by template updates (`maintenance` skill): do not edit them in a site repo.
 
 ## Skills (`.claude/skills/`)
-dev-setup, new-landing, publish, domain-knowledge, seo, blog-post, emails, audit, undo, handoff, maintenance, webmcp
+dev-setup, new-landing, publish, domain-knowledge, seo, blog-post, emails, images, audit, undo, handoff, maintenance, webmcp
