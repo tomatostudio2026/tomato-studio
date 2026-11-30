@@ -30,7 +30,7 @@ live in `site.config.json`, not here: the build puts them into every page. This 
 - Main problem solved: wnętrze zaprojektowane tak, żeby dało się je zbudować w budżecie i terminie; zmiana w projekcie jest tańsza niż na budowie.
 - Unique selling points: architekci po Politechnice Krakowskiej, niemal dekada doświadczenia, projekty dla sieci hotelowych (m.in. Radisson, Hilton), nadzór na budowie.
 - Price / offer: 30 minut bezpłatnej konsultacji; projekt zwykle 6–12% wartości całej inwestycji.
-- Location / service area: ul. Pod Fortem 15A/3, Kraków; Małopolska i Podkarpacie na miejscu, cała Polska zdalnie.
+- Location / service area: ul. Pod Fortem 15A, Kraków; Małopolska i Podkarpacie na miejscu, cała Polska zdalnie.
 - Telefony: +48 696 166 002 (Filip Kieras), +48 512 102 789 (Bartosz Młynarski); e-mail biuro@tomatostudio.com.pl
 
 ## Proof (real only)
