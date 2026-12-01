@@ -339,6 +339,9 @@ details.faq p { font-size: 16px; line-height: 1.6; color: var(--text-2); padding
 .logos-band .eyebrow { color: var(--accent); }
 .refs { margin-bottom: 64px; }
 .refs .quote-card { background: var(--sand); }
+.refs { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.ref-who { display: flex; flex-direction: column; gap: 2px; }
+.ref-who > * { white-space: nowrap; }
 .logos { gap: 88px; align-items: center; animation-duration: 38s; }
 .logos img { height: 58px; width: auto; flex: none; }
 .footnote { font-size: 13px; color: var(--on-dark-4); }
@@ -360,11 +363,12 @@ details.faq p { font-size: 16px; line-height: 1.6; color: var(--text-2); padding
 .team-duo figcaption { display: flex; justify-content: space-between; gap: 16px; }
 .team-duo figcaption div:last-child { text-align: right; }
 .studio .wrap { gap: 32px; }
-.studio .split p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
-.studio .split .stack { max-width: 620px; }
+.studio-text { display: flex; flex-direction: column; gap: 28px; max-width: 540px; }
+.studio-addr { font-style: normal; display: flex; flex-direction: column; gap: 6px; padding-top: 20px; border-top: 1px solid var(--line); }
+.studio-addr strong { font-size: 18px; color: var(--ink); }
 .studio-main { height: 620px; }
-.studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-.studio-grid img { height: 380px; }
+.studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: center; }
+.studio-grid img { height: 420px; }
 .cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .tools { padding: 100px 0; background: var(--olive); overflow: hidden; }
 .tools .split p { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 520px; }
@@ -563,6 +567,8 @@ button[disabled] { opacity: .6; cursor: progress; }
   .team-duo img { height: auto; aspect-ratio: 4 / 3; }
   .studio-main { height: 300px; }
   .studio-grid img { height: 260px; }
+  .studio-grid { grid-template-columns: 1fr; gap: 24px; }
+  .studio-text { padding-left: 0; }
 
   .kcard { padding: 28px; }
   .kcard .big { font-size: 26px; }
