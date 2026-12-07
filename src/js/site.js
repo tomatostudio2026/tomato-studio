@@ -6,9 +6,14 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const pad = (n) => String(n).padStart(2, '0');
 
-  /* ===== Hero film: still poster for people who ask for less motion ===== */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $$('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  /* ===== Hero film: starts only after the page has loaded, so decoding it does not hold up the
+     first paint on phones; people who ask for less motion keep the still poster ===== */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = () => setTimeout(() => $$('video[data-autoplay]').forEach((v) => {
+      v.preload = 'auto';
+      v.play().catch(() => {});
+    }), 1500);
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   }
 
   /* ===== Mobile menu ===== */

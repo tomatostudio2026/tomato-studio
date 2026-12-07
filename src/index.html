@@ -111,8 +111,8 @@
   <main id="main">
     <!-- Hero: film z Willi w Tarnowie (plakat = pierwsza klatka, widoczny zanim film się wczyta) -->
     <section class="hero">
-      <!-- [html-validate-disable-next no-autoplay -- silent decorative background film, as in the approved design; paused for reduced motion by js/site.js] -->
-      <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.webp" aria-hidden="true">
+      <!-- Film startuje z js/site.js dopiero po wczytaniu strony (włączany od razu spowalniał telefony); bez JS i przy „mniej ruchu” zostaje plakat -->
+      <video class="hero-media" data-autoplay muted loop playsinline preload="none" poster="img/hero-poster.webp" aria-hidden="true">
         <source type="video/mp4" src="video/hero-720.mp4" media="(max-width: 767px)">
         <source type="video/mp4" src="video/hero.mp4">
       </video>
