@@ -126,6 +126,7 @@ img { display: block; height: auto; }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 36px; font-size: 15px; line-height: 1.7; }
 .footer-grid > div { display: flex; flex-direction: column; gap: 4px; }
 .footer-grid .sygnet { height: 52px; width: auto; align-self: flex-start; margin-bottom: 12px; }
+.footer-grid > div:first-child > p { margin-top: auto; } /* tagline sits on the same bottom line as the address */
 .footer-title { color: #FFFFFF; font-weight: 600; }
 .footer-legal { font-size: 13px; color: var(--on-dark-4); margin-top: 28px; }
 .site-footer .footer-legal a { color: var(--on-dark-4); }
