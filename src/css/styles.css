@@ -142,7 +142,6 @@ img { display: block; height: auto; }
 .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
 .hero-lead { font-size: 20px; line-height: 1.5; max-width: 620px; color: var(--on-dark-2); }
 .hero .eyebrow { color: var(--on-dark-2); }
-.hero-caption { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 18px; font-size: 13px; color: #D9D4C7; }
 .hero .badge { width: 176px; height: 176px; right: 56px; top: 56px; }
 
 /* numbered list rows (Projektujemy, Sektory, Publikacje) */
