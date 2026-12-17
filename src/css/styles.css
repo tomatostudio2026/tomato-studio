@@ -106,6 +106,7 @@ img { display: block; height: auto; }
 .topbar a { color: var(--on-dark); }
 .topbar a.tel { color: #FFFFFF; text-decoration: none; font-weight: 600; }
 .topbar a:hover { color: #FFFFFF; }
+.show-m { display: none; } /* visible only on phones (see the mobile section) */
 
 .site-header { background: var(--bg); border-bottom: 1px solid var(--line-2); position: sticky; top: 0; z-index: 20; }
 .site-header > .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
@@ -491,6 +492,7 @@ button[disabled] { opacity: .6; cursor: progress; }
 @media (max-width: 760px) {
   :root { --gutter: 16px; }
   .hide-m { display: none !important; }
+  .show-m { display: block; }
   .h2 { font-size: 40px; }
   .page-title { font-size: clamp(40px, 14vw, 58px); }
   .band { padding: 80px 0; }
